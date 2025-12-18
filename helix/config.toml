@@ -1,0 +1,69 @@
+# theme = "zed_onedark"
+theme = "nord-night"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor]
+line-number = "relative"
+end-of-line-diagnostics = "hint"
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+# cursor-line = "error"
+
+[editor.indent-guides]
+render = false
+# render = true
+character = "▏"
+
+# [editor.whitespace.render]
+# newline = "all"
+
+[editor.whitespace.characters]
+newline = "↵"
+
+[editor.lsp]
+display-inlay-hints = true
+
+[keys.normal]
+esc = ["collapse_selection", "keep_primary_selection"]
+A-k = "@XdkP" # move election one line up
+A-j = "@Xdp"  # move election one line down
+A-C-d ="@<esc>miw*v" #select word, set search register to it, and switch to select mode
+# an attempt to add gitui integration, didn't work but I wonder why
+# https://youtu.be/p3qvSz4RJts?si=TUL9HFqpYJq0ekqd
+A-g = [":new", ":insert-output gitui", ":buffer-close!", ":redraw"]
+Cmd-s =[":write"] #save sequence
+Cmd-r =[":reload-all"] # this is mostly a hack to work around lack of change detection in helix
+
+"ret" = "goto_word"
+
+# selects the current word and then jumps to the next occurance of such word
+"*" = ["move_char_right", "move_prev_word_start", "move_next_word_end", "search_selection", "search_next"]
+# "#" = ["move_char_right", "move_prev_word_start", "move_next_word_end", "search_selection", "search_prev"]
+
+# opens up yazi inline at the buffer location and then can select the file selected
+# TODO + FIXME: it seems that this breaks kitty keyboard protocol for some reasons
+C-e = [
+  ':sh rm -f /tmp/unique-file',
+  ':insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file',
+  ':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/unique-file}',
+  ':redraw',
+]
+
+[keys.normal.space]
+F = ["file_picker_in_current_buffer_directory"]
+
+[keys.select]
+i = "select_textobject_inner"
+a = "select_textobject_around"
+
+[keys.insert]
+Cmd-s =["normal_mode", ":write"] #save sequence
+C-space = "completion"
+A-right = ["move_next_word_end", "extend_char_right"]
+A-left = "move_prev_word_start"

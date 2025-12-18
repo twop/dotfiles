@@ -1,0 +1,90 @@
+[[language]]
+name = "rust"
+formatter = { command = "rustfmt" , args = ["--edition", "2024"] }
+auto-format = true
+
+# [language-server.rust-analyzer]
+# config = { cargo = { features = "all" } }
+
+[language-server.rust-analyzer.config]
+# cargo = { target= "wasm32-unknown-unknown" } 
+inlayHints.bindingModeHints.enable = false
+inlayHints.closingBraceHints.minLines = 10
+inlayHints.closureReturnTypeHints.enable = "with_block"
+inlayHints.discriminantHints.enable = "fieldless"
+inlayHints.lifetimeElisionHints.enable = "skip_trivial"
+inlayHints.typeHints.hideClosureInitialization = false
+
+
+[language-server]
+biome = { command = "biome", args = ["lsp-proxy"] }
+
+[[language]]
+name = "javascript"
+language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+auto-format = true
+
+[[language]]
+name = "typescript"
+language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+auto-format = true
+
+[[language]]
+name = "tsx"
+auto-format = true
+language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+
+[[language]]
+name = "jsx"
+auto-format = true
+language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+
+[[language]]
+name = "json"
+language-servers = [ { name = "vscode-json-language-server", except-features = [ "format" ] }, "biome" ]
+
+[[language]]
+name = "python"
+auto-format = true
+language-servers = [ "basedpyright", "ruff"]
+formatter = { command = "ruff", args = ["format", "-" ] }
+# language-servers = ["pyright", "ruff" ]
+# language-servers = ["pyright", "ruff", "pylyzer"]
+# language-servers = ["ruff", "pylyzer"]
+
+[[language]]
+name = "openscad"
+auto-format = true
+scope = "source.scad"
+file-types = ["scad"]
+language-servers = [ { name = "openscad-lsp" } ]
+formatter = { command = "topiary", args = ["format" , "--language", "openscad"] }
+
+[language-server.openscad-lsp]
+command = "openscad-lsp"
+args = ["--stdio"]
+
+[language-server.pyright.config.python.analysis]
+typeCheckingMode = "standard"
+
+[language-server.basedpyright]
+command = "uv"
+args = ["run", "basedpyright-langserver", "--stdio"]
+
+[language-server.ruff]
+command = "ruff"
+args = ["server"]
+
+[language-server.pylyzer]
+command = "pylyzer"
+args = ["--server"]
+
+
+
+[language-server.tinymist]
+command = "tinymist"
+
+
+[[language]]
+name = "typst"
+language-servers = ["tinymist"]

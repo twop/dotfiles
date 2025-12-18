@@ -1,0 +1,236 @@
+{
+  "actions" : [
+    {
+      "key" : "t",
+      "type" : "application",
+      "value" : "/Applications/Alacritty.app"
+    },
+    {
+      "actions" : [
+        {
+          "iconPath" : "inset.filled.trailingthird.rectangle",
+          "key" : "l",
+          "label" : "Right 1/3",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/last-third"
+        },
+        {
+          "iconPath" : "inset.filled.leftthird.rectangle",
+          "key" : "h",
+          "label" : "Left 1/3",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/first-third"
+        },
+        {
+          "iconPath" : "inset.filled.lefthalf.rectangle",
+          "key" : "j",
+          "label" : "Left 2/3",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/first-two-thirds"
+        },
+        {
+          "iconPath" : "inset.filled.righthalf.rectangle",
+          "key" : "k",
+          "label" : "Right 2/3",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/last-two-thirds"
+        },
+        {
+          "iconPath" : "inset.filled.rectangle",
+          "key" : "m",
+          "label" : "Maximize",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/maximize"
+        },
+        {
+          "iconPath" : "inset.filled.center.rectangle",
+          "key" : ",",
+          "label" : "Center 2/3",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/center-two-thirds"
+        },
+        {
+          "iconPath" : "inset.filled.rectangle.portrait",
+          "key" : ".",
+          "label" : "Center 1/2",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/center-half"
+        },
+        {
+          "iconPath" : "inset.filled.lefthalf.rectangle",
+          "key" : "H",
+          "label" : "Left 1/2",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/left-half"
+        },
+        {
+          "iconPath" : "inset.filled.righthalf.rectangle",
+          "key" : "L",
+          "label" : "Right 1/2",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/right-half"
+        },
+        {
+          "iconPath" : "arrow.up.backward.and.arrow.down.forward.rectangle",
+          "key" : "f",
+          "label" : "Full screen",
+          "type" : "url",
+          "value" : "raycast://extensions/raycast/window-management/toggle-fullscreen"
+        }
+      ],
+      "iconPath" : "rectangle.split.3x3.fill",
+      "key" : "r",
+      "label" : "Resize window",
+      "type" : "group"
+    },
+    {
+      "key" : "b",
+      "type" : "application",
+      "value" : "/Applications/Zen Browser.app"
+    },
+    {
+      "iconPath" : "rectangle.and.hand.point.up.left",
+      "key" : "f",
+      "label" : "Hide others",
+      "type" : "url",
+      "value" : "raycast://extensions/raycast/system/hide-all-apps-except-frontmost"
+    },
+    {
+      "iconPath" : "circle.rectangle.dashed",
+      "key" : "s",
+      "label" : "Screenshot",
+      "type" : "command",
+      "value" : "screencapture -ci"
+    },
+    {
+      "iconPath" : "face.smiling",
+      "key" : "e",
+      "label" : "Pick emoji",
+      "type" : "url",
+      "value" : "raycast://extensions/raycast/emoji-symbols/search-emoji-symbols"
+    },
+    {
+      "actions" : [
+        {
+          "key" : "t",
+          "type" : "application",
+          "value" : "/Applications/Telegram.app"
+        },
+        {
+          "key" : "z",
+          "type" : "application",
+          "value" : "/Applications/Zed.app"
+        },
+        {
+          "key" : "a",
+          "type" : "application",
+          "value" : "/Applications/Arc.app"
+        },
+        {
+          "key" : "v",
+          "type" : "application",
+          "value" : "/Applications/Visual Studio Code.app"
+        },
+        {
+          "key" : "m",
+          "type" : "application",
+          "value" : "/System/Applications/Messages.app"
+        },
+        {
+          "key" : "s",
+          "type" : "application",
+          "value" : "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"
+        },
+        {
+          "key" : "b",
+          "type" : "application",
+          "value" : "/Applications/Bear.app"
+        },
+        {
+          "key" : "e",
+          "type" : "application",
+          "value" : "/Applications/ElegooSlicer.app"
+        },
+        {
+          "key" : "o",
+          "type" : "application",
+          "value" : "/Applications/OpenSCAD.app"
+        },
+        {
+          "key" : "c",
+          "type" : "application",
+          "value" : "/Applications/FreeCAD.app"
+        }
+      ],
+      "iconPath" : "macwindow",
+      "key" : "d",
+      "label" : "Apps",
+      "type" : "group"
+    },
+    {
+      "iconPath" : "menucard",
+      "key" : "m",
+      "label" : "Search menu items",
+      "type" : "url",
+      "value" : "raycast://extensions/raycast/navigation/search-menu-items"
+    },
+    {
+      "actions" : [
+        {
+          "iconPath" : "list.star",
+          "key" : "a",
+          "label" : "Select space",
+          "type" : "url",
+          "value" : "raycast://extensions/the-browser-company/arc/search-spaces"
+        },
+        {
+          "iconPath" : "filemenu.and.selection",
+          "key" : "s",
+          "label" : "Search tab",
+          "type" : "url",
+          "value" : "raycast://extensions/the-browser-company/arc/search-tabs"
+        },
+        {
+          "iconPath" : "plus.square.fill.on.square.fill",
+          "key" : "t",
+          "label" : "new tab",
+          "type" : "url",
+          "value" : "raycast://extensions/the-browser-company/arc/new-tab?arguments=%7B%22space%22%3A%22%22%2C%22url%22%3A%22%22%7D"
+        }
+      ],
+      "iconPath" : "/Applications/Arc.app",
+      "key" : "a",
+      "label" : "Arc actions",
+      "type" : "group"
+    },
+    {
+      "actions" : [
+        {
+          "actions" : [
+            {
+              "key" : ",",
+              "label" : "Play/Pause",
+              "type" : "url",
+              "value" : "raycast://extensions/fedevitaledev/music/toggle-play-pause"
+            }
+          ],
+          "key" : "m",
+          "label" : "Music",
+          "type" : "group"
+        },
+        {
+          "iconPath" : "calendar",
+          "key" : "g",
+          "label" : "View google cal event",
+          "type" : "url",
+          "value" : "raycast://extensions/thomas/google-calendar/list-events"
+        }
+      ],
+      "iconPath" : "ellipsis",
+      "key" : "u",
+      "label" : "Utilities",
+      "type" : "group"
+    }
+  ],
+  "type" : "group"
+}
