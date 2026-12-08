@@ -3,6 +3,17 @@ name = "rust"
 formatter = { command = "rustfmt" , args = ["--edition", "2024"] }
 auto-format = true
 
+[language.debugger]
+name = "lldb-vscode"
+transport = "stdio"
+command = "lldb-vscode"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", initCommands = [ "command script import ~/local/etc/lldb_vscode_rustc_primer.py" ] }
+
 # [language-server.rust-analyzer]
 # config = { cargo = { features = "all" } }
 
@@ -19,25 +30,30 @@ inlayHints.typeHints.hideClosureInitialization = false
 [language-server]
 biome = { command = "biome", args = ["lsp-proxy"] }
 
+# TypeScript 7 (native) has its own LSP; typescript-language-server needs tsserver.js, which TS 7 lacks
+[language-server.tsc]
+command = "tsc"
+args = ["--lsp", "--stdio"]
+
 [[language]]
 name = "javascript"
-language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+language-servers = [ { name = "tsc", except-features = [ "format" ] }, "biome" ]
 auto-format = true
 
 [[language]]
 name = "typescript"
-language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+language-servers = [ { name = "tsc", except-features = [ "format" ] }, "biome" ]
 auto-format = true
 
 [[language]]
 name = "tsx"
 auto-format = true
-language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+language-servers = [ { name = "tsc", except-features = [ "format" ] }, "biome" ]
 
 [[language]]
 name = "jsx"
 auto-format = true
-language-servers = [ { name = "typescript-language-server", except-features = [ "format" ] }, "biome" ]
+language-servers = [ { name = "tsc", except-features = [ "format" ] }, "biome" ]
 
 [[language]]
 name = "json"

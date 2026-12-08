@@ -1,0 +1,31 @@
+inherits = "nord-night"
+
+# Flat popups: same background as the code, border only
+"ui.popup" = { bg = "popup_back" }          # hover, cmdline popup, pickers
+"ui.popup.info" = { fg = "popup_border", bg = "popup_back" } # space / key-hint menus (fg = their border)
+"ui.popup.explorer" = { bg = "popup_back" } # explorer panel
+"ui.menu" = { bg = "popup_back" }           # completion menu
+"ui.help" = { bg = "popup_back" }           # command help
+
+# cmdline icon uses ui.text.focus; nord gives it a nord2 bg. Without a bg, pickers
+# fall back to ui.menu.selected for the selected row (same nord8 on nord2)
+"ui.text.focus" = { fg = "nord8" }
+
+# Notifications: same dark background as the code
+"ui.notification" = { bg = "notification_back" }
+
+# nord's border falls back to ui.window (nord1), which hid borders and picker titles
+"ui.popup.border" = { fg = "popup_border" }
+"ui.popup.title" = { fg = "popup_title"}
+
+# Fold column: ▾ where a block can fold, ▸ on a closed fold (default: line number colors)
+"ui.gutter.foldable" = { fg = "fold_marker" }
+"ui.gutter.fold" = { fg = "fold_marker_closed" }
+
+[palette]
+popup_back = "#252933"        # = nord0 in nord-night (the code background)
+notification_back = "#252933" # same as popup_back (nord1 #3B4252 for a card)
+popup_border = "#4C566A"      # nord3
+popup_title = "#88C0D0"       # nord8
+fold_marker = "#3B4252"        # nord1, barely visible
+fold_marker_closed = "#4C566A" # nord3, a bit brighter so closed folds stand out

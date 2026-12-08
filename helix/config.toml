@@ -1,5 +1,6 @@
 # theme = "zed_onedark"
-theme = "nord-night"
+# theme = "nord-night"
+theme = "nord-night-flat"
 
 [editor.cursor-shape]
 insert = "bar"
@@ -9,10 +10,13 @@ select = "underline"
 [editor]
 line-number = "relative"
 end-of-line-diagnostics = "hint"
+kitty-keyboard-protocol = "enabled"
+border-style = "rounded"
 
 [editor.inline-diagnostics]
 cursor-line = "warning"
 # cursor-line = "error"
+
 
 [editor.indent-guides]
 render = false
@@ -28,15 +32,76 @@ newline = "↵"
 [editor.lsp]
 display-inlay-hints = true
 
+[editor.notifications]
+# style = "statusline"
+style = "popup"
+position = "top-right"
+header = false      # just "icon message", colored by severity
+show-emojis = false # use the icons below instead
+show-icons = true
+padding = 0         # single-line cards
+
+[editor.notifications.border]
+enable = true
+
+[editor.notifications.shadow]
+enable = false
+
+[editor.notifications.icons]
+info = " "
+warning = " "
+error = " "
+success = " "
+
+[editor.explorer]
+side = "floating"
+icons = true
+
+[editor.cmdline]
+style = "popup"
+position = "center"
+use-full-height = true # no reserved bottom line (cmdline and notifications are popups)
+
+[editor.cmdline.icons]
+search = "  "
+command = "  "
+shell = "  "
+general = "  "
+
+[editor.statusline]
+left = ["mode", "spinner", "version-control", "file-type", "file-name", "read-only-indicator", "file-modification-indicator"]
+center = ["function-name"]
+right = ["language-servers", "diagnostics", "selections", "register", "position", "position-percentage"]
+separator = "│"
+mode.normal = "NOR"
+mode.insert = "INS"
+mode.select = "SEL"
+
+[icons.mime]
+enabled = true
+
+[icons.kind]
+enabled = true
+
+[icons.vcs]
+enabled = true
+
+# Short names for the fold commands, so their z-menu labels stay short (see [keys.normal.z])
+[commands]
+":fold-every" = "fold_all"
+":unfold-deep" = "unfold_recursive"
+":fold-indent" = "fold_indent"
+":fold-toggle" = "toggle_fold"
+
 [keys.normal]
 esc = ["collapse_selection", "keep_primary_selection"]
 A-k = "@XdkP" # move election one line up
 A-j = "@Xdp"  # move election one line down
-A-C-d ="@<esc>miw*v" #select word, set search register to it, and switch to select mode
+# A-C-d ="@<esc>miw*v" #select word, set search register to it, and switch to select mode
 # an attempt to add gitui integration, didn't work but I wonder why
 # https://youtu.be/p3qvSz4RJts?si=TUL9HFqpYJq0ekqd
 A-g = [":new", ":insert-output gitui", ":buffer-close!", ":redraw"]
-Cmd-s =[":write"] #save sequence
+Cmd-s = [":write"] #save sequence
 Cmd-r =[":reload-all"] # this is mostly a hack to work around lack of change detection in helix
 
 "ret" = "goto_word"
@@ -55,12 +120,36 @@ C-e = [
   ':redraw',
 ]
 
+C-g = [
+    ":write-all",
+    ":new",
+    ":insert-output gitui",
+    ":buffer-close!",
+    ":redraw",
+    ":reload-all"
+]
+
 [keys.normal.space]
 F = ["file_picker_in_current_buffer_directory"]
+# The space menu is as wide as its longest description. A macro's label is its own text,
+# so these replace the very long built-in descriptions; no_op entries are hidden.
+x = "@:explorer<ret>"
+X = "no_op" # x already opens the explorer floating
+Q = "@:quickfix<ret>"
+u = "@:undo-tree<ret>"
 
-[keys.select]
-i = "select_textobject_inner"
-a = "select_textobject_around"
+# [keys.select]
+# i = "select_textobject_inner"
+# a = "select_textobject_around"
+
+[keys.normal.z]
+# fold commands have very long descriptions; a macro is labeled with its own text
+f = "@:fold-toggle<ret>"
+M = "@:fold-every<ret>"
+O = "@:unfold-deep<ret>"
+i = "@:fold-indent<ret>"
+a = "@:fold-toggle<ret>"
+"A-f" = "@:fold-toggle<ret>"
 
 [keys.insert]
 Cmd-s =["normal_mode", ":write"] #save sequence
